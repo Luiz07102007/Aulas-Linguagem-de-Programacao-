@@ -1,48 +1,56 @@
 /*
-	Name: MaiorMenor.c
+	Name: maiorMenor.c
 	Author: Luiz F Rodrigues
-	Date: 25/11/26 11:45
-	Description: Faça uma função que encontre o maior elemento de um vetor de inteiros e outra que encontre o menor.
+	Date: 01/12/26 19:31
+	Description: Maior e menor: Faça uma função que encontre o maior elemento de um vetor de inteiros e outra que encontre o menor.
 */
 
-#include <stdio.h>
-void maiornumero(int*,int);
-void menornumero(int*,int);
+#include<stdio.h>
+
+int encontrarMaior(int*,int);
+int encontrarMenor(int*,int);
 int i;
 main()
 {
-	int tamanho = 0;
-	printf("Insira o tamanho do vetor: ");
+	int tamanho; tamanho = 0;
+	int menor,maior;
+	printf("Digite o tamanho do vetor: ");
 	scanf("%d",&tamanho);
+	
 	int vet[tamanho];
-	for(i = 0; i < tamanho; i++) {
-		printf("Insira o conteudo do vetor na posicao [%d]: ",i+1);
+	
+	for(i = 0;i<tamanho;i++)
+	{
+		printf("Digite o valor para posicao %d: ",i+1);
 		scanf("%d",&vet[i]);
 	}
-        printf("Conteudo do Vetor: ");
-	for(i = 0; i < tamanho; i++) {
-		printf("%d|",vet[i]);
-	}
-	maiornumero(vet,tamanho);
-	menornumero(vet,tamanho);
+	maior = encontrarMaior(vet,tamanho);
+	printf("\n");
+	menor = encontrarMenor(vet,tamanho);
+	printf("o maior valor eh : %d e o menor valor eh : %d",maior,menor);
+	
 }
 
-void maiornumero(int*v,int t) {
-	int m = 0;
-	for(i = 0; i < t; i++) {
+int encontrarMaior(int*v,int t)
+{
+	int m; m = 0;
+		for(i = 0;i<t;i++)
+	{
 		if (v[i] > m) {
 			m = v[i];
 		}
 	}
-	printf("\nO maior numero eh: %d\n",m);
+	return m;
 }
 
-void menornumero(int*v,int t) {
+int encontrarMenor(int*v,int t)
+{
 	int m = v[0];
-	for(i = 0; i < t; i++) {
+		for(i = 0;i<t;i++)
+	{
 		if (v[i] < m) {
 			m = v[i];
 		}
 	}
-	printf("O menor numero eh: %d\n",m);
+	return m;
 }

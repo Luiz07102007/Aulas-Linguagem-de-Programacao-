@@ -1,34 +1,35 @@
 /*
-	Name: SomaMedia.c
-	Author: Luiz F Rodrigues
-	Date: 25/11/26 11:34
-	Description: Crie uma função que receba um vetor de float e seu tamanho n, e retorne a média dos valores.
+	Name: somamedia.c
+	Author: Luiz F Rodrigues 
+	Date: 01/12/26 19:20
+	Description: Soma e média: Crie uma função que receba um vetor de float e seu tamanho n, e retorne a média dos valores.
 */
 
 #include <stdio.h>
+float somaMedia(float*,int);
 
-float calcularMedia(float*,int);
-int i;
-main() 
+main()
 {
-	int tamanho;
+	int tamanho,i;
+	float res = 0.0;
+	tamanho = i = 0;
 	printf("Insira o tamanho do vetor: ");
 	scanf("%d",&tamanho);
-	float notas[tamanho];
-	
-	for(i = 0;i < tamanho;i++) {
-	printf("Insira a %da Nota :",i+1);
-	scanf("%f",&notas[i]);
+	float vet[tamanho];
+	for(i = 0;i<tamanho;i++) {
+		printf("Insira um numero na posicao %d do vetor: ",i+1);
+		scanf("%f",&vet[i]);
 	}
-	float media = calcularMedia(notas,tamanho);
-	
-	printf("a media das notas eh: %.2f",media);
+	res = somaMedia(vet,tamanho);
+	printf("a media eh: %.2f",res);
 }
 
-float calcularMedia(float *n, int t) {
-	float med;
-	for(i = 0;i < t;i++) {
-		med += n[i];
+float somaMedia(float* v,int t)
+{
+	int i;
+	int soma = 0;
+		for(i = 0;i<t;i++) {
+			soma += v[i];
 	}
-	return med/t;
+	return soma/(float)t;
 }
